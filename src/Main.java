@@ -1,80 +1,34 @@
-import java.util.*;
+import java.util.Scanner;
 
-public class UseCase13PalindromeCheckerApp {
+public class UseCase4PalindromeCheckerApp {
 
-    public static boolean stackPalindrome(String str) {
-        Stack<Character> stack = new Stack<>();
+    public static void main(String[] args) {
 
-        for (char c : str.toCharArray()) {
-            stack.push(c);
-        }
+        Scanner sc = new Scanner(System.in);
 
-        for (char c : str.toCharArray()) {
-            if (c != stack.pop()) {
-                return false;
-            }
-        }
-        return true;
-    }
+        System.out.println("Enter a string:");
+        String word = sc.nextLine();
 
-    public static boolean dequePalindrome(String str) {
-        Deque<Character> deque = new ArrayDeque<>();
-
-        for (char c : str.toCharArray()) {
-            deque.addLast(c);
-        }
-
-        while (deque.size() > 1) {
-            if (deque.removeFirst() != deque.removeLast()) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static boolean twoPointerPalindrome(String str) {
+        char[] arr = word.toCharArray();
         int start = 0;
-        int end = str.length() - 1;
+        int end = arr.length - 1;
+        boolean isPalindrome = true;
 
         while (start < end) {
-            if (str.charAt(start) != str.charAt(end)) {
-                return false;
+            if (arr[start] != arr[end]) {
+                isPalindrome = false;
+                break;
             }
             start++;
             end--;
         }
-        return true;
-    }
 
-    public static void main(String[] args) {
+        if (isPalindrome) {
+            System.out.println(word + " is a Palindrome");
+        } else {
+            System.out.println(word + " is not a Palindrome");
+        }
 
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter a string: ");
-        String input = scanner.nextLine();
-
-        input = input.replaceAll("\\s+", "").toLowerCase();
-
-        long startTime, endTime;
-
-        startTime = System.nanoTime();
-        boolean stackResult = stackPalindrome(input);
-        endTime = System.nanoTime();
-        long stackTime = endTime - startTime;
-
-        startTime = System.nanoTime();
-        boolean dequeResult = dequePalindrome(input);
-        endTime = System.nanoTime();
-        long dequeTime = endTime - startTime;
-
-        startTime = System.nanoTime();
-        boolean twoPointerResult = twoPointerPalindrome(input);
-        endTime = System.nanoTime();
-        long twoPointerTime = endTime - startTime;
-
-        System.out.println("Stack Result: " + stackResult + " | Time: " + stackTime + " ns");
-        System.out.println("Deque Result: " + dequeResult + " | Time: " + dequeTime + " ns");
-        System.out.println("Two Pointer Result: " + twoPointerResult + " | Time: " + twoPointerTime + " ns");
-
-        scanner.close();
+        sc.close();
     }
 }
