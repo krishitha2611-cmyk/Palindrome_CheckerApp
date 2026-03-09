@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class UseCase3PalindromeCheckerApp {
+public class UseCase4PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
@@ -9,13 +9,21 @@ public class UseCase3PalindromeCheckerApp {
         System.out.println("Enter a string:");
         String word = sc.nextLine();
 
-        String reverse = "";
+        char[] arr = word.toCharArray();
+        int start = 0;
+        int end = arr.length - 1;
+        boolean isPalindrome = true;
 
-        for (int i = word.length() - 1; i >= 0; i--) {
-            reverse = reverse + word.charAt(i);
+        while (start < end) {
+            if (arr[start] != arr[end]) {
+                isPalindrome = false;
+                break;
+            }
+            start++;
+            end--;
         }
 
-        if (word.equals(reverse)) {
+        if (isPalindrome) {
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is not a Palindrome");
