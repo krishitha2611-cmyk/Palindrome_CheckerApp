@@ -1,6 +1,7 @@
 import java.util.Scanner;
+import java.util.Stack;
 
-public class UseCase4PalindromeCheckerApp {
+public class UseCase5PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
@@ -9,21 +10,19 @@ public class UseCase4PalindromeCheckerApp {
         System.out.println("Enter a string:");
         String word = sc.nextLine();
 
-        char[] arr = word.toCharArray();
-        int start = 0;
-        int end = arr.length - 1;
-        boolean isPalindrome = true;
+        Stack<Character> stack = new Stack<>();
 
-        while (start < end) {
-            if (arr[start] != arr[end]) {
-                isPalindrome = false;
-                break;
-            }
-            start++;
-            end--;
+        for (int i = 0; i < word.length(); i++) {
+            stack.push(word.charAt(i));
         }
 
-        if (isPalindrome) {
+        String reverse = "";
+
+        while (!stack.isEmpty()) {
+            reverse = reverse + stack.pop();
+        }
+
+        if (word.equals(reverse)) {
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is not a Palindrome");
