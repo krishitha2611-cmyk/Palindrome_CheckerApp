@@ -1,8 +1,14 @@
-public class UseCase2PalindromeCheckerApp {
+import java.util.Scanner;
+
+public class UseCase3PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        String word = "madam";
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String word = sc.nextLine();
+
         String reverse = "";
 
         for (int i = word.length() - 1; i >= 0; i--) {
@@ -15,5 +21,6 @@ public class UseCase2PalindromeCheckerApp {
             System.out.println(word + " is not a Palindrome");
         }
 
+        sc.close();
     }
 }
